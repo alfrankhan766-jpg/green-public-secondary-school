@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b45">
+  <meta name="description" content="ग्रीन पब्लिक सेकेंडरी स्कूल में आपका स्वागत है। गुणवत्तापूर्ण शिक्षा और विद्यार्थियों के सर्वांगीण विकास के लिए समर्पित।">
+  <title>ग्रीन पब्लिक सेकेंडरी स्कूल</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #176b45;
+      --green-dark: #104c34;
+      --green-soft: #eaf4ed;
+      --ink: #1d3028;
+      --muted: #596b62;
+      --paper: #fbfcf8;
+      --line: #e2e9e2;
+      --gold: #edc46b;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", Arial, sans-serif;
+      line-height: 1.75;
+    }
+    a { color: inherit; }
+    .skip-link {
+      position: absolute;
+      top: -5rem;
+      left: 1rem;
+      z-index: 5;
+      padding: .6rem 1rem;
+      background: white;
+      color: var(--green-dark);
+    }
+    .skip-link:focus { top: 1rem; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background: rgba(251, 252, 248, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      width: min(1120px, calc(100% - 2.5rem));
+      min-height: 76px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      color: var(--green-dark);
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1.3;
+    }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--green);
+      color: white;
+      font-size: 1.25rem;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem; }
+    .nav-links a {
+      padding: .5rem .7rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .92rem;
+      text-decoration: none;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { background: var(--green-soft); color: var(--green-dark); }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--green-dark);
+      color: white;
+    }
+    .hero::after {
+      position: absolute;
+      right: -9rem;
+      bottom: -16rem;
+      width: 34rem;
+      height: 34rem;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3rem rgba(255,255,255,.035), 0 0 0 6rem rgba(255,255,255,.025);
+      content: "";
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 2.5rem));
+      min-height: 390px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 4.5rem 0;
+    }
+    .eyebrow { margin: 0 0 .7rem; color: var(--gold); font-weight: 700; letter-spacing: .04em; }
+    .hero h1 { max-width: 760px; margin: 0; font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1.22; }
+    .hero-copy { max-width: 650px; margin: 1.25rem 0 1.8rem; color: #e1eee5; font-size: 1.12rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: .65rem 1.15rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #21382b;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .button:hover { background: #f5d58e; }
+    main { padding: 1rem 0 4rem; }
+    .section {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-heading { max-width: 720px; margin-bottom: 1.6rem; }
+    .section-kicker { margin: 0 0 .35rem; color: var(--green); font-size: .9rem; font-weight: 800; }
+    h2 { margin: 0; color: var(--green-dark); font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.3; }
+    .section-intro { margin: .65rem 0 0; color: var(--muted); }
+    .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .card {
+      min-height: 190px;
+      padding: 1.35rem;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 8px 24px rgba(27, 62, 42, .04);
+    }
+    .card-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      margin-bottom: .85rem;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--green-soft);
+      font-size: 1.2rem;
+    }
+    .card h3 { margin: 0 0 .4rem; color: var(--green-dark); font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .welcome-panel {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 2rem;
+      border-radius: 22px;
+      background: var(--green-soft);
+    }
+    .welcome-panel p { margin: .5rem 0 0; color: var(--muted); }
+    .welcome-note { padding: 1.3rem; border-left: 3px solid var(--green); color: var(--green-dark); font-size: 1.08rem; font-weight: 700; }
+    .site-footer { padding: 1.5rem 1.25rem; background: #f0f4ee; color: var(--muted); text-align: center; }
+    .site-footer p { margin: .2rem; }
+    :focus-visible { outline: 3px solid #d59824; outline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .header-inner { width: min(100% - 1.5rem, 1120px); align-items: flex-start; flex-direction: column; gap: .5rem; padding: .75rem 0; }
+      .nav-links { justify-content: flex-start; gap: .1rem; }
+      .nav-links a { padding: .35rem .55rem; font-size: .85rem; }
+      .hero-inner, .section { width: min(100% - 1.5rem, 1120px); }
+      .hero-inner { min-height: 340px; padding: 3.5rem 0; }
+      .card-grid { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .welcome-panel { grid-template-columns: 1fr; gap: .5rem; padding: 1.4rem; }
+      .section { padding: 3rem 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="ग्रीन पब्लिक सेकेंडरी स्कूल — होम">
+        <span class="brand-mark" aria-hidden="true">ग</span>
+        <span>ग्रीन पब्लिक<br>सेकेंडरी स्कूल</span>
+      </a>
+      <nav class="nav-links" aria-label="मुख्य नेविगेशन">
+        <a href="#home">होम</a>
+        <a href="#teachers">टीचर्स</a>
+        <a href="#student-achievements">स्टूडेंट अचीवमेंट्स</a>
+        <a href="#teacher-achievements">टीचर अचीवमेंट्स</a>
+        <a href="#school-achievements">स्कूल अचीवमेंट्स</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <p class="eyebrow">सीखना · आगे बढ़ना · सफल होना</p>
+        <h1 id="hero-title">ग्रीन पब्लिक सेकेंडरी स्कूल</h1>
+        <p class="hero-copy">ज्ञान, जिज्ञासा और आत्मविश्वास के साथ हर विद्यार्थी को आगे बढ़ने का अवसर। गुणवत्तापूर्ण शिक्षा के लिए हमारे विद्यालय में आपका स्वागत है।</p>
+        <a class="button" href="#about">हमारे विद्यालय के बारे में</a>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="welcome-panel">
+        <div>
+          <p class="section-kicker">हमारा विद्यालय</p>
+          <h2 id="about-title">स्वागत है</h2>
+          <p>ग्रीन पब्लिक सेकेंडरी स्कूल में आपका स्वागत है। हम गुणवत्तापूर्ण शिक्षा देते हैं और विद्यार्थियों को सीखने तथा आगे बढ़ने के लिए प्रोत्साहित करते हैं।</p>
+        </div>
+        <div class="welcome-note">हमारा प्रयास है कि हर विद्यार्थी शिक्षा और खेल—दोनों में अपनी प्रतिभा को निखारे।</div>
+      </div>
+    </section>
+
+    <section class="section" id="teachers" aria-labelledby="teachers-title">
+      <div class="section-heading">
+        <p class="section-kicker">मार्गदर्शन और सहयोग</p>
+        <h2 id="teachers-title">हमारे टीचर्स</h2>
+        <p class="section-intro">हमारे अनुभवी शिक्षक बच्चों को सही मार्गदर्शन देने के लिए प्रतिबद्ध हैं।</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">📚</span>
+          <h3>सीखने में मार्गदर्शन</h3>
+          <p>शिक्षक विद्यार्थियों की सीखने की यात्रा में सहयोग और दिशा देते हैं।</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🌱</span>
+          <h3>आत्मविश्वास को बढ़ावा</h3>
+          <p>हर बच्चे को अपनी जिज्ञासा और क्षमताओं को विकसित करने के लिए प्रोत्साहित किया जाता है।</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🤝</span>
+          <h3>समर्पित सहयोग</h3>
+          <p>हमारे शिक्षक विद्यार्थियों के उज्ज्वल भविष्य के लिए प्रतिबद्ध हैं।</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="student-achievements" aria-labelledby="students-title">
+      <div class="section-heading">
+        <p class="section-kicker">विद्यार्थियों की उपलब्धियाँ</p>
+        <h2 id="students-title">स्टूडेंट अचीवमेंट्स</h2>
+        <p class="section-intro">हमारे विद्यार्थी शिक्षा और खेल में बेहतरीन प्रदर्शन कर रहे हैं।</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">✏️</span>
+          <h3>शैक्षणिक प्रगति</h3>
+          <p>विद्यार्थी नियमित सीखने और मेहनत के माध्यम से अपने ज्ञान को आगे बढ़ा रहे हैं।</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🏅</span>
+          <h3>खेल में प्रदर्शन</h3>
+          <p>खेल गतिविधियों में भाग लेकर विद्यार्थी अपनी प्रतिभा और टीम भावना दिखा रहे हैं।</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">✨</span>
+          <h3>नई संभावनाएँ</h3>
+          <p>हर उपलब्धि विद्यार्थियों को आत्मविश्वास के साथ नए लक्ष्य तय करने के लिए प्रेरित करती है।</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="teacher-achievements" aria-labelledby="teacher-achievements-title">
+      <div class="section-heading">
+        <p class="section-kicker">प्रेरणादायक योगदान</p>
+        <h2 id="teacher-achievements-title">टीचर अचीवमेंट्स</h2>
+        <p class="section-intro">हमारे शिक्षक विभिन्न क्षेत्रों में अपनी पहचान बना रहे हैं।</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🌟</span>
+          <h3>शिक्षा के प्रति समर्पण</h3>
+          <p>शिक्षकों का निरंतर प्रयास विद्यार्थियों के सीखने और विकास में योगदान देता है।</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">💡</span>
+          <h3>प्रेरणा और नवाचार</h3>
+          <p>शिक्षक बच्चों में जिज्ञासा जगाते हैं और सीखने के नए अवसरों को प्रोत्साहित करते हैं।</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🌿</span>
+          <h3>सकारात्मक प्रभाव</h3>
+          <p>उनका मार्गदर्शन विद्यार्थियों को आत्मविश्वास के साथ आगे बढ़ने में मदद करता है।</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="school-achievements" aria-labelledby="school-title">
+      <div class="section-heading">
+        <p class="section-kicker">हमारी सामूहिक प्रगति</p>
+        <h2 id="school-title">स्कूल अचीवमेंट्स</h2>
+        <p class="section-intro">विद्यालय की उपलब्धियाँ विद्यार्थियों, शिक्षकों और पूरे स्कूल समुदाय के साझा प्रयासों का परिणाम हैं।</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🎓</span>
+          <h3>गुणवत्तापूर्ण शिक्षा</h3>
+          <p>विद्यार्थियों को सीखने और अपनी क्षमता पहचानने के लिए प्रोत्साहित करना।</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🏃</span>
+          <h3>शिक्षा और खेल</h3>
+          <p>पढ़ाई के साथ खेलों में विद्यार्थियों की भागीदारी और प्रदर्शन को बढ़ावा देना।</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">🌳</span>
+          <h3>मिलकर आगे बढ़ना</h3>
+          <p>शिक्षकों और विद्यार्थियों के प्रयासों से एक सहयोगी सीखने का वातावरण बनाना।</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>ग्रीन पब्लिक सेकेंडरी स्कूल</strong></p>
+    <p>शिक्षा और प्रगति की ओर एक साथ।</p>
+  </footer>
+</body>
+</html>
